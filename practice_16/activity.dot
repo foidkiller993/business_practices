@@ -1,0 +1,22 @@
+digraph Activity {
+    graph [dpi=230, rankdir=TB, bgcolor="white", fontname="Arial", pad="0.35", nodesep="0.45", ranksep="0.52",
+           label="Диаграмма активностей: пакетная обработка документов (ПР №16, вариант 10)", labelloc="t", fontsize=14, fontcolor="#0F4C5C"];
+    node [fontname="Arial", fontsize=11, style="filled", fillcolor="#F0F7F7", color="#0F4C5C", penwidth=1.4];
+    edge [fontname="Arial", fontsize=10, color="#2C5E6B"];
+    start [shape=circle, label="", width=0.28, fixedsize=true, fillcolor="#0F4C5C"];
+    end [shape=doublecircle, label="", width=0.30, fixedsize=true, fillcolor="#0F4C5C"];
+    n1 [shape=box, style="rounded,filled", label="1. Привести poolSize к [1..8] (R1)\nСоздать newFixedThreadPool(poolSize)"];
+    n2 [shape=box, style="rounded,filled", label="2. Для каждого Document создать Callable&lt;ProcessingResult&gt;\nи отправить в executor.submit() (R3)"];
+    d1 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="future.get() успешен (R2)?"];
+    ok [shape=box, style="rounded,filled", fillcolor="#E6FFFA", label="result.registerSuccess(pr)"];
+    err [shape=box, style="rounded,filled", fillcolor="#FFF0F0", color="#C53030", label="catch (ExecutionException):\nresult.registerError(id, msg)"];
+    fin [shape=box, style="rounded,filled", fillcolor="#EDF2F7", label="3. finally (R5 + Вар. 10): executor.shutdown()\nawaitTermination(5 секунд)"];
+    d2 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="Завершено в срок\nбез InterruptedException?"];
+    force [shape=box, style="rounded,filled", fillcolor="#FFF0F0", color="#C53030", label="executor.shutdownNow()\nforcedShutdowns++, interrupt()"];
+    ret [shape=box, style="rounded,filled", fillcolor="#E6FFFA", label="4. Вернуть BatchResult\n(addForcedShutdownCount)"];
+    start -> n1 -> n2 -> d1;
+    d1 -> ok [label="Да"]; d1 -> err [label="Нет"];
+    ok -> fin; err -> fin; fin -> d2;
+    d2 -> ret [label="Да"]; d2 -> force [label="Таймаут / Прерывание"];
+    force -> ret -> end;
+}

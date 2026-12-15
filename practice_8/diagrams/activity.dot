@@ -1,0 +1,19 @@
+digraph Activity {
+    graph [dpi=230, rankdir=TB, bgcolor="white", fontname="Arial", pad="0.35", nodesep="0.45", ranksep="0.52",
+           label="Диаграмма активностей: жизненный цикл командировки (ПР №8, вариант 10)", labelloc="t", fontsize=14, fontcolor="#0F4C5C"];
+    node [fontname="Arial", fontsize=11, style="filled", fillcolor="#F0F7F7", color="#0F4C5C", penwidth=1.4];
+    edge [fontname="Arial", fontsize=10, color="#2C5E6B"];
+    start [shape=circle, label="", width=0.28, fixedsize=true, fillcolor="#0F4C5C"];
+    end [shape=doublecircle, label="", width=0.30, fixedsize=true, fillcolor="#0F4C5C"];
+    n1 [shape=box, style="rounded,filled", label="1. new BusinessTrip(id, start, end)\nПроверка R1 (id) и R2 (start <= end) -> DRAFT"];
+    d1 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="submit(): status == DRAFT\nи !start.isBefore(today) (Вар. 10)?"];
+    err [shape=box, style="rounded,filled", fillcolor="#FFF0F0", color="#C53030", label="throw IllegalStateException\n(прошлая дата или неверный статус)"];
+    n2 [shape=box, style="rounded,filled", label="2. Статус SUBMITTED ->\napprove() или reject(reason >= 10) или cancel()"];
+    d2 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="APPROVED и today >= end (R9)?"];
+    n3 [shape=box, style="rounded,filled", fillcolor="#E6FFFA", label="3. complete() -> COMPLETED"];
+    start -> n1 -> d1;
+    d1 -> err [label="Нет"]; d1 -> n2 [label="Да"];
+    n2 -> d2 [label="При согласовании"];
+    d2 -> n3 [label="Да"]; d2 -> err [label="Нет"];
+    err -> end; n3 -> end;
+}

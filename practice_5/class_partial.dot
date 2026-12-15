@@ -1,0 +1,15 @@
+digraph ClassDiagram {
+    graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.4, ranksep=0.45];
+    node [shape=record, style="filled", fontname="Arial", fontsize=10, color="#2F5597", fillcolor="#F7FBFF"];
+    edge [fontname="Arial", fontsize=9, color="#555555"];
+
+    TimesheetAnalyzer [
+        label = "{TimesheetAnalyzer|+ parseHours(line : String) : int[]\l+ total(hours : int[]) : int\l+ average(hours : int[]) : double\l+ overtimeDays(hours : int[]) : int\l+ weeklyOvertime(hours : int[]) : int\l+ addWorkingDaysCount(hours : int[]) : int\l}"
+    ];
+
+    SelfCheck [
+        label = "{SelfCheck||+ main(args : String[]) : void\l- runDataDrivenTests() : void\l- runInteractiveMode() : void\l}", fillcolor="#EAF2F8", color="#2F5597"
+    ];
+
+    SelfCheck -> TimesheetAnalyzer [label="tests", style=dashed, arrowhead=open];
+}

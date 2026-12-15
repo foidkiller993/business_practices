@@ -1,0 +1,11 @@
+digraph ClassDiagram {
+    graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.4];
+    node [shape=record, style="filled", fontname="Arial", fontsize=10, color="#2F5597", fillcolor="#F7FBFF"];
+    edge [fontname="Arial", fontsize=9, color="#555555"];
+
+    app [label="{OrderCalculator|- MIN_QUANTITY : int = 1\l- MAX_QUANTITY : int = 10000\l- MIN_PRICE : double = 0.01\l- MAX_PRICE : double = 5000000.0\l- MIN_DISCOUNT : double = 0.0\l- MAX_DISCOUNT : double = 30.0\l- VAT_RATE : double = 20.0\l|+ main(args : String[]) : void\l+ isValid(quantity : int, price : double, discount : double) : boolean\l+ calculateBase(quantity : int, price : double) : double\l+ determineDiscountPercent(baseSum : double, defaultDiscount : double) : double\l+ calculateDiscountAmount(baseSum : double, discountPercent : double) : double\l+ calculateVat(sumAfterDiscount : double, vatRate : double) : double\l+ calculateTotal(quantity : int, price : double, discountPercent : double, vatRate : double) : double\l}"];
+
+    check [label="{SelfCheck||+ main(args : String[]) : void\l}", fillcolor="#EAF2F8", color="#2F5597"];
+
+    check -> app [label="tests", style=dashed, arrowhead=open];
+}

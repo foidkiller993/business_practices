@@ -1,0 +1,24 @@
+digraph ClassDiagram {
+    graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.4, ranksep=0.45];
+    node [shape=record, style="filled", fontname="Arial", fontsize=10, color="#2F5597", fillcolor="#F7FBFF"];
+    edge [fontname="Arial", fontsize=9, color="#555555"];
+
+    w [label="{Warehouse\n(Агрегат складского учёта)|- items : Map\<String, StockItem\>\l- movements : List\<StockMovement\>\l|+ addItem(StockItem) : void\l+ receive(String, int) : void\l+ issue(String, int) : void\l+ findByCategory(Category) : List\<StockItem\>\l+ totalsByCategory() : Map\<Category, Integer\>\l+ addTotalQuantity() : int\l+ addTotalQuantity(Warehouse) : int\l+ itemsCount() : int\l+ movementsCount() : int\l+ getItem(String) : StockItem\l+ getAllItems() : List\<StockItem\>\l+ getAllMovements() : List\<StockMovement\>\l}"];
+
+    i [label="{StockItem\n(Карточка позиции оборудования)|- code : String\l- name : String\l- category : Category\l- quantity : int\l|+ StockItem(String, String, Category, int)\l+ increase(int) : void\l+ decrease(int) : void\l+ getCode() : String\l+ getName() : String\l+ getCategory() : Category\l+ getQuantity() : int\l+ equals(Object) : boolean\l+ hashCode() : int\l+ toString() : String\l}"];
+
+    m [label="{«record»\nStockMovement\n(Иммутабельная операция)|- itemCode : String\l- type : MovementType\l- quantity : int\l|+ itemCode() : String\l+ type() : MovementType\l+ quantity() : int\l}"];
+
+    c [label="{«enum»\nCategory||COMPUTER\lDISPLAY\lPERIPHERAL\lNETWORK\l}", fillcolor="#FFF9E6", color="#BF9000"];
+
+    mt [label="{«enum»\nMovementType||RECEIVE\lISSUE\l}", fillcolor="#FFF9E6", color="#BF9000"];
+
+    sc [label="{SelfCheck\n(Точка входа и тесты)||+ main(String[]) : void\l- runDataDrivenTests() : void\l- runInteractiveMode() : void\l}", fillcolor="#EAF2F8", color="#2F5597"];
+
+    w -> i [label="items\n0..*", arrowhead=diamond, dir=back];
+    w -> m [label="movements\n0..*", arrowhead=diamond, dir=back];
+    i -> c [label="category 1", style=dashed, arrowhead=open];
+    m -> mt [label="type 1", style=dashed, arrowhead=open];
+    sc -> w [label="manages / tests", style=dashed, arrowhead=open];
+    sc -> i [label="tests", style=dashed, arrowhead=open];
+}

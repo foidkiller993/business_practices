@@ -1,0 +1,13 @@
+type;recipient;message
+EMAIL;user@example.com;Welcome
+SMS;+79990001122;Verification code
+INTERNAL;u100;Internal alert
+INTERNAL;a1;Boundary short id
+EMAIL;invalid-email;Should fail
+SMS;89990001122;Missing plus
+INTERNAL;;Empty id
+INTERNAL;1a;Starts with digit
+INTERNAL;a-1;Contains hyphen
+INTERNAL;u-100;Old format rejected
+EMAIL;boss@example.com;
+EMAIL;ok@example.com;Recovered row

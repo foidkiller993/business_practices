@@ -1,0 +1,18 @@
+digraph Activity {
+    graph [dpi=230, rankdir=TB, bgcolor="white", fontname="Arial", pad="0.35", nodesep="0.45", ranksep="0.52",
+           label="Диаграмма активностей: операции склада (ПР №9, вариант 10)", labelloc="t", fontsize=14, fontcolor="#0F4C5C"];
+    node [fontname="Arial", fontsize=11, style="filled", fillcolor="#F0F7F7", color="#0F4C5C", penwidth=1.4];
+    edge [fontname="Arial", fontsize=10, color="#2C5E6B"];
+    start [shape=circle, label="", width=0.28, fixedsize=true, fillcolor="#0F4C5C"];
+    end [shape=doublecircle, label="", width=0.30, fixedsize=true, fillcolor="#0F4C5C"];
+    n1 [shape=box, style="rounded,filled", label="1. Вызов addItem / receive / issue / findByCategory"];
+    d1 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="addItem: item != null и\ncode уже в Map items?"];
+    r1 [shape=box, style="rounded,filled", fillcolor="#E6FFFA", label="replacedCount++ (Вар. 10)\nitems.put(code, item) — замена"];
+    r2 [shape=box, style="rounded,filled", label="items.put(code, item) — добавление"];
+    n2 [shape=box, style="rounded,filled", label="2. receive/issue(code, q): поиск items.get(code) O(1)\nincrease(q) / decrease(q >= 0) -> запись StockMovement"];
+    n3 [shape=box, style="rounded,filled", label="3. findByCategory / totalsByCategory\nВозврат новой коллекции (R5)"];
+    start -> n1 -> d1;
+    d1 -> r1 [label="Да (замена)"];
+    d1 -> r2 [label="Нет (новый)"];
+    r1 -> n2; r2 -> n2; n2 -> n3 -> end;
+}

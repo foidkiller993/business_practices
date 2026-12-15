@@ -1,0 +1,15 @@
+digraph ClassDiagram {
+    graph [dpi=330, rankdir=TB, bgcolor="white", fontname="Arial", pad="0.4", nodesep="0.45", ranksep="0.62",
+           label="Диаграмма классов (ПР №7, вариант 10)", labelloc="t", fontsize=14, fontcolor="#0F4C5C"];
+    node [shape=record, fontname="Arial", fontsize=10, style="filled", fillcolor="#F7FAFC", color="#0F4C5C", penwidth=1.3];
+    edge [fontname="Arial", fontsize=9, color="#2C5E6B"];
+    Employee [fillcolor="#EDF2F7", label="{«record»\nEmployee|+ id: String\l+ fullName: String\l}"];
+    OrderStatus [fillcolor="#EDF2F7", label="{«enum»\nOrderStatus|DRAFT\lCONFIRMED\l}"];
+    Product [label="{Product|- id: String\l- name: String\l- price: double\l|+ Product(id, name, price)\l+ getId(), getName(), getPrice()\l}"];
+    OrderItem [label="{OrderItem|- product: Product\l- quantity: int\l|+ increase(delta: int): void\l+ getLineTotal(): double\l}"];
+    Order [fillcolor="#E6FFFA", label="{Order|- employee: Employee\l- items: List&lt;OrderItem&gt;\l- status: OrderStatus\l|+ addProduct(p, q): void\l+ removeProduct(id): void\l+ total(): double\l+ confirm(): void\l+ getItems(): List&lt;OrderItem&gt;\l}"];
+    OrderService [fillcolor="#FFF7E6", color="#B7791F", label="{OrderService|+ createOrder(e): Order\l+ addDuplicateCheck(order, id): boolean\l}"];
+    SelfCheck [fillcolor="#F0FFF4", label="{SelfCheck|+ main(args: String[]): void\l}"];
+    Order -> Employee; Order -> OrderStatus; Order -> OrderItem; OrderItem -> Product;
+    OrderService -> Order [style=dashed]; SelfCheck -> OrderService [style=dashed];
+}

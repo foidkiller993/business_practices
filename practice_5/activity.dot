@@ -1,0 +1,22 @@
+digraph Activity {
+    graph [dpi=230, rankdir=TB, bgcolor="white", fontname="Arial", pad="0.35", nodesep="0.45", ranksep="0.52",
+           label="Диаграмма активностей: анализ табеля (ПР №5, вариант 10)", labelloc="t", fontsize=14, fontcolor="#0F4C5C"];
+    node [fontname="Arial", fontsize=11, style="filled", fillcolor="#F0F7F7", color="#0F4C5C", penwidth=1.4];
+    edge [fontname="Arial", fontsize=10, color="#2C5E6B"];
+    start [shape=circle, label="", width=0.28, fixedsize=true, fillcolor="#0F4C5C"];
+    end [shape=doublecircle, label="", width=0.30, fixedsize=true, fillcolor="#0F4C5C"];
+    n1 [shape=box, style="rounded,filled", label="1. Получить строку табеля line\nи выполнить line.split(\";\", -1)"];
+    n2 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="tokens.length == 5 (R1)?"];
+    e1 [shape=box, style="rounded,filled", fillcolor="#FFF0F0", color="#C53030", label="throw IAE: структура"];
+    n3 [shape=box, style="rounded,filled", fillcolor="#E6FFFA", label="2. Цикл i = 0..4: raw = tokens[i].trim() (Вар. 10)\nПроверка формата regex (R2) и [0..16] (R3)"];
+    n4 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="Элемент i валиден?"];
+    e2 [shape=box, style="rounded,filled", fillcolor="#FFF0F0", color="#C53030", label="throw IAE: позиция (i+1) (R7, R8)"];
+    n5 [shape=box, style="rounded,filled", label="3. Вычислить total, average,\novertimeDays, weeklyOvertime\nи addIsValidStructure (два 0 подряд)"];
+    start -> n1 -> n2;
+    n2 -> e1 [label="Нет"];
+    n2 -> n3 [label="Да"];
+    n3 -> n4;
+    n4 -> e2 [label="Нет"];
+    n4 -> n5 [label="Все 5 валидны"];
+    e1 -> end; e2 -> end; n5 -> end;
+}

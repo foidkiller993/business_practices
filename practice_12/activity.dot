@@ -1,0 +1,14 @@
+digraph Activity {
+    graph [dpi=230, rankdir=TB, bgcolor="white", fontname="Arial", pad="0.35", nodesep="0.45", ranksep="0.52",
+           label="Диаграмма активностей: аналитика продаж Stream API (ПР №12, вариант 10)", labelloc="t", fontsize=14, fontcolor="#0F4C5C"];
+    node [fontname="Arial", fontsize=11, style="filled", fillcolor="#F0F7F7", color="#0F4C5C", penwidth=1.4];
+    edge [fontname="Arial", fontsize=10, color="#2C5E6B"];
+    start [shape=circle, label="", width=0.28, fixedsize=true, fillcolor="#0F4C5C"];
+    end [shape=doublecircle, label="", width=0.30, fixedsize=true, fillcolor="#0F4C5C"];
+    n1 [shape=box, style="rounded,filled", label="1. Получить List&lt;Sale&gt; sales\nПроверить sales != null и limit > 0"];
+    n2 [shape=box, style="rounded,filled", label="2. Stream: .filter(s -> s.amount() >= min)\n(порог крупной сделки = 300 000, Вар. 10)"];
+    n3 [shape=box, style="rounded,filled", label="3. .sorted(Comparator.comparingDouble(Sale::amount).reversed()\n.thenComparing(Sale::manager))"];
+    n4 [shape=box, style="rounded,filled", label="4. .limit(limit) -> .collect(Collectors.toList())\n(без побочных эффектов, R1, R5)"];
+    n5 [shape=box, style="rounded,filled", fillcolor="#E6FFFA", label="5. Дополнительная аналитика: maxSale (Optional),\ntotalsByManager, topSalesByManager(3) (Вар. 10)"];
+    start -> n1 -> n2 -> n3 -> n4 -> n5 -> end;
+}

@@ -1,0 +1,18 @@
+digraph Activity {
+    graph [dpi=230, rankdir=TB, bgcolor="white", fontname="Arial", pad="0.35", nodesep="0.45", ranksep="0.52",
+           label="Диаграмма активностей: бронирование переговорной (ПР №13, вариант 10)", labelloc="t", fontsize=14, fontcolor="#0F4C5C"];
+    node [fontname="Arial", fontsize=11, style="filled", fillcolor="#F0F7F7", color="#0F4C5C", penwidth=1.4];
+    edge [fontname="Arial", fontsize=10, color="#2C5E6B"];
+    start [shape=circle, label="", width=0.28, fixedsize=true, fillcolor="#0F4C5C"];
+    end [shape=doublecircle, label="", width=0.30, fixedsize=true, fillcolor="#0F4C5C"];
+    n1 [shape=box, style="rounded,filled", label="1. Получить заявку (id, room, start, end, now)"];
+    d1 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="R1 (end>start),\nR2 (5 мин .. 8 ч, Вар. 10),\nR5 (start >= now)?"];
+    err1 [shape=box, style="rounded,filled", fillcolor="#FFF0F0", color="#C53030", label="throw IAE (нарушены R1/R2/R5)"];
+    d2 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="isAvailable(room, start, end)?\n(overlaps: start < b.end && b.start < end)"];
+    err2 [shape=box, style="rounded,filled", fillcolor="#FFF0F0", color="#C53030", label="throw IAE (R3: конфликт)"];
+    ok [shape=box, style="rounded,filled", fillcolor="#E6FFFA", label="2. repo.save(new Booking(...))\nВернуть Booking (R4 касания ок)"];
+    start -> n1 -> d1;
+    d1 -> err1 [label="Нет"]; d1 -> d2 [label="Да"];
+    d2 -> err2 [label="Нет"]; d2 -> ok [label="Да"];
+    err1 -> end; err2 -> end; ok -> end;
+}

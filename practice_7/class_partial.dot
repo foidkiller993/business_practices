@@ -1,0 +1,27 @@
+digraph ClassDiagram {
+    graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.4, ranksep=0.45];
+    node [shape=record, style="filled", fontname="Arial", fontsize=10, color="#2F5597", fillcolor="#F7FBFF"];
+    edge [fontname="Arial", fontsize=9, color="#555555"];
+
+    OrderService [label="{OrderService||+ createOrder(employee : Employee) : Order\l}"];
+    
+    Order [label="{Order|- employee : Employee\l- items : List\<OrderItem\>\l- status : OrderStatus\l|+ addProduct(product : Product, quantity : int) : void\l+ removeProduct(productId : String) : void\l+ total() : double\l+ confirm() : void\l+ addPositionCount() : int\l+ getEmployee() : Employee\l+ getItems() : List\<OrderItem\>\l+ getStatus() : OrderStatus\l}"];
+    
+    OrderItem [label="{OrderItem|- product : Product\l- quantity : int\l|+ increase(qty : int) : void\l+ getProduct() : Product\l+ getQuantity() : int\l+ getLineTotal() : double\l}"];
+    
+    Product [label="{Product|- id : String\l- name : String\l- price : double\l|+ getId() : String\l+ getName() : String\l+ getPrice() : double\l}"];
+    
+    Employee [label="{«record»\nEmployee|- id : String\l- fullName : String\l}", fillcolor="#EAF2F8", color="#2F5597"];
+    
+    OrderStatus [label="{«enum»\nOrderStatus||DRAFT\lCONFIRMED\l}", fillcolor="#FFF9E6", color="#BF9000"];
+
+    SelfCheck [label="{SelfCheck||+ main(args : String[]) : void\l- runDataDrivenTests(emp : Employee) : void\l- runInteractiveMode(emp : Employee) : void\l}", fillcolor="#EAF2F8", color="#2F5597"];
+
+    OrderService -> Order [label="creates", style=dashed, arrowhead=open];
+    Order -> Employee [label="1", arrowhead=open];
+    Order -> OrderItem [label="1..*", arrowhead=open];
+    OrderItem -> Product [label="1", arrowhead=open];
+    Order -> OrderStatus [label="1", arrowhead=open];
+    SelfCheck -> OrderService [label="uses", style=dashed, arrowhead=open];
+    SelfCheck -> Order [label="tests", style=dashed, arrowhead=open];
+}

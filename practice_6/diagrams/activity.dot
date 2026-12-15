@@ -1,0 +1,24 @@
+digraph Activity {
+    graph [dpi=230, rankdir=TB, bgcolor="white", fontname="Arial", pad="0.35", nodesep="0.45", ranksep="0.52",
+           label="Диаграмма активностей: маршрутизация заявки (ПР №6, вариант 10)", labelloc="t", fontsize=14, fontcolor="#0F4C5C"];
+    node [fontname="Arial", fontsize=11, style="filled", fillcolor="#F0F7F7", color="#0F4C5C", penwidth=1.4];
+    edge [fontname="Arial", fontsize=10, color="#2C5E6B"];
+    start [shape=circle, label="", width=0.28, fixedsize=true, fillcolor="#0F4C5C"];
+    end [shape=doublecircle, label="", width=0.30, fixedsize=true, fillcolor="#0F4C5C"];
+    n0 [shape=box, style="rounded,filled", label="1. Защитные проверки: amount >= 0 и risk != null"];
+    d1 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="containsPersonalData\nили risk == CRITICAL (Вар. 10)?"];
+    d2 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="risk == HIGH (R2)?"];
+    d3 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="amount >= FINANCE_LIMIT (R3)?"];
+    d4 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="urgent == true (R4)?"];
+    r1 [shape=box, style="rounded,filled", fillcolor="#E6FFFA", label="SECURITY_REVIEW"];
+    r2 [shape=box, style="rounded,filled", fillcolor="#E6FFFA", label="DIRECTOR_REVIEW"];
+    r3 [shape=box, style="rounded,filled", fillcolor="#E6FFFA", label="FINANCE_REVIEW"];
+    r4 [shape=box, style="rounded,filled", fillcolor="#E6FFFA", label="FAST_TRACK"];
+    r5 [shape=box, style="rounded,filled", fillcolor="#E6FFFA", label="STANDARD (R5)"];
+    start -> n0 -> d1;
+    d1 -> r1 [label="Да"]; d1 -> d2 [label="Нет"];
+    d2 -> r2 [label="Да"]; d2 -> d3 [label="Нет"];
+    d3 -> r3 [label="Да"]; d3 -> d4 [label="Нет"];
+    d4 -> r4 [label="Да"]; d4 -> r5 [label="Нет"];
+    r1 -> end; r2 -> end; r3 -> end; r4 -> end; r5 -> end;
+}

@@ -1,0 +1,20 @@
+digraph Activity {
+    graph [dpi=230, rankdir=TB, bgcolor="white", fontname="Arial", pad="0.35", nodesep="0.45", ranksep="0.52",
+           label="Диаграмма активностей: отправка уведомления (ПР №15, вариант 10)", labelloc="t", fontsize=14, fontcolor="#0F4C5C"];
+    node [fontname="Arial", fontsize=11, style="filled", fillcolor="#F0F7F7", color="#0F4C5C", penwidth=1.4];
+    edge [fontname="Arial", fontsize=10, color="#2C5E6B"];
+    start [shape=circle, label="", width=0.28, fixedsize=true, fillcolor="#0F4C5C"];
+    end [shape=doublecircle, label="", width=0.30, fixedsize=true, fillcolor="#0F4C5C"];
+    n1 [shape=box, style="rounded,filled", label="1. Получить NotificationRequest(type, recipient, message)"];
+    d1 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="type != null и\nmessage не пустое?"];
+    e1 [shape=box, style="rounded,filled", fillcolor="#FFF0F0", color="#C53030", label="NotificationResult(false,\n\"invalid type\" / \"empty message\")"];
+    n2 [shape=box, style="rounded,filled", label="2. channel = ChannelFactory.get(type) (R5)"];
+    d2 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="channel.supports(r) == true?\n(Email '@', SMS '+10+ цифр',\nINTERNAL: буква + буквы/цифры, Вар. 10)"];
+    e2 [shape=box, style="rounded,filled", fillcolor="#FFF0F0", color="#C53030", label="NotificationResult(false, \"invalid recipient\")"];
+    n3 [shape=box, style="rounded,filled", fillcolor="#E6FFFA", label="3. channel.send(r)\n-> NotificationResult(true, details)"];
+    start -> n1 -> d1;
+    d1 -> e1 [label="Нет"]; d1 -> n2 [label="Да"];
+    n2 -> d2;
+    d2 -> e2 [label="Нет"]; d2 -> n3 [label="Да"];
+    e1 -> end; e2 -> end; n3 -> end;
+}

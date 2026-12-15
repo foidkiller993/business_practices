@@ -1,0 +1,17 @@
+digraph ClassDiagram {
+    graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.4, ranksep=0.45];
+    node [shape=record, style="filled", fontname="Arial", fontsize=10, color="#2F5597", fillcolor="#F7FBFF"];
+    edge [fontname="Arial", fontsize=9, color="#555555"];
+
+    ApprovalRouter [label="{ApprovalRouter|+ FINANCE_LIMIT : long = 500000L\l|+ route(amount: long, urgent: boolean, risk: RiskLevel, containsPersonalData: boolean) : ApprovalRoute\l+ addStandardEligibility(amount: long, urgent: boolean, risk: RiskLevel, containsPersonalData: boolean) : boolean\l}"];
+    
+    ApprovalRoute [label="{«enum»\nApprovalRoute||STANDARD\lFAST_TRACK\lFINANCE_REVIEW\lDIRECTOR_REVIEW\lSECURITY_REVIEW\l}", fillcolor="#FFF9E6", color="#BF9000"];
+    
+    RiskLevel [label="{«enum»\nRiskLevel||LOW\lMEDIUM\nHIGH\l}", fillcolor="#FFF9E6", color="#BF9000"];
+
+    SelfCheck [label="{SelfCheck||+ main(args : String[]) : void\l}", fillcolor="#EAF2F8", color="#2F5597"];
+
+    ApprovalRouter -> ApprovalRoute [label="returns", style=dashed, arrowhead=open];
+    ApprovalRouter -> RiskLevel [label="uses", style=dashed, arrowhead=open];
+    SelfCheck -> ApprovalRouter [label="tests", style=dashed, arrowhead=open];
+}

@@ -1,0 +1,18 @@
+digraph ClassDiagram {
+    graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.4, ranksep=0.45];
+    node [shape=record, style="filled", fontname="Arial", fontsize=10, color="#2F5597", fillcolor="#F7FBFF"];
+    edge [fontname="Arial", fontsize=9, color="#555555"];
+
+    t [label="{BusinessTrip|- id : String\l- start : LocalDate\l- end : LocalDate\l- status : TripStatus\l- rejectionReason : String\l|+ BusinessTrip(String, LocalDate, LocalDate)\l+ submit() : void\l+ approve() : void\l+ reject(String) : void\l+ cancel() : void\l+ complete(LocalDate) : void\l+ complete() : void\l+ addIsValidDateRange() : boolean\l+ addIsValidDateRange(BusinessTrip) : boolean\l+ getId() : String\l+ getStart() : LocalDate\l+ getEnd() : LocalDate\l+ getStatus() : TripStatus\l+ getRejectionReason() : String\l+ toString() : String\l}"];
+
+    st [label="{«enum»\nTripStatus||DRAFT\lSUBMITTED\lAPPROVED\lREJECTED\lCANCELLED\lCOMPLETED\l}", fillcolor="#FFF9E6", color="#BF9000"];
+
+    sv [label="{BusinessTripService|- trips : List\<BusinessTrip\>\l|+ create(String, LocalDate, LocalDate) : BusinessTrip\l+ findByStatus(TripStatus) : List\<BusinessTrip\>\l+ getAllTrips() : List\<BusinessTrip\>\l+ addIsValidDateRange(BusinessTrip) : boolean\l}"];
+
+    sc [label="{SelfCheck||+ main(String[]) : void\l- runDataDrivenTests() : void\l- runInteractiveMode() : void\l}", fillcolor="#EAF2F8", color="#2F5597"];
+
+    t -> st [label="status 1", style=dashed, arrowhead=open];
+    sv -> t [label="manages 0..*", style=dashed, arrowhead=open];
+    sc -> sv [label="uses", style=dashed, arrowhead=open];
+    sc -> t [label="tests", style=dashed, arrowhead=open];
+}

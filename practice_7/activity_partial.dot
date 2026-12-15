@@ -1,0 +1,36 @@
+digraph ActivityDiagram {
+    fontname="Arial"
+    node [fontname="Arial", fontsize=10]
+    edge [fontname="Arial", fontsize=9]
+
+    start [label="Начало", shape=ellipse, style=filled, fillcolor="#c8e6c9"]
+    n1 [label="Создать заказ сотрудника", shape=box, style=rounded, fillcolor="#e1bee7"]
+    n2 [label="Получить товар и количество", shape=parallelogram, style=filled, fillcolor="#bbdefb"]
+    n3 [label="Проверить товар (id, name, price>0)\nи количество [1, 100]", shape=box, style=rounded, fillcolor="#fff9c4"]
+    n4 [label="Позиция корректна?", shape=diamond, style=filled, fillcolor="#fff9c4"]
+    n5 [label="Товар уже есть в заказе?", shape=diamond, style=filled, fillcolor="#fff9c4"]
+    
+    reject_dup [label="Выбросить IllegalStateException\n(Запрет дубликатов по В4)", shape=box, style=rounded, fillcolor="#ffcdd2"]
+    add_item [label="Добавить новую позицию", shape=box, style=rounded, fillcolor="#d1c4e9"]
+    
+    n7 [label="Есть ещё позиции?", shape=diamond, style=filled, fillcolor="#fff9c4"]
+    n8 [label="Рассчитать итог sum(item.getLineTotal)", shape=box, style=rounded, fillcolor="#c8e6c9"]
+    n9 [label="Подтвердить заказ (не пустой, DRAFT->CONFIRMED)", shape=box, style=rounded, fillcolor="#ffe0b2"]
+    
+    end [label="Завершение", shape=ellipse, style=filled, fillcolor="#ffccbc"]
+
+    start -> n1 -> n2 -> n3 -> n4
+    n4 -> n5 [label="да"]
+    n4 -> n2 [label="нет (повтор)"]
+    
+    n5 -> reject_dup [label="да"]
+    n5 -> add_item [label="нет"]
+    
+    add_item -> n7
+    reject_dup -> n7
+    
+    n7 -> n2 [label="да (back-edge)"]
+    n7 -> n8 [label="нет"]
+    
+    n8 -> n9 -> end
+}

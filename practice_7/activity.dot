@@ -1,0 +1,23 @@
+digraph Activity {
+    graph [dpi=230, rankdir=TB, bgcolor="white", fontname="Arial", pad="0.35", nodesep="0.45", ranksep="0.52",
+           label="Диаграмма активностей: работа с заказом (ПР №7, вариант 10)", labelloc="t", fontsize=14, fontcolor="#0F4C5C"];
+    node [fontname="Arial", fontsize=11, style="filled", fillcolor="#F0F7F7", color="#0F4C5C", penwidth=1.4];
+    edge [fontname="Arial", fontsize=10, color="#2C5E6B"];
+    start [shape=circle, label="", width=0.28, fixedsize=true, fillcolor="#0F4C5C"];
+    end [shape=doublecircle, label="", width=0.30, fixedsize=true, fillcolor="#0F4C5C"];
+    n1 [shape=box, style="rounded,filled", label="1. Создать заказ Order(Employee) в статусе DRAFT"];
+    n2 [shape=box, style="rounded,filled", label="2. Валидация Product (id, name, price>0) и qty [1..100]"];
+    d1 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="status == DRAFT и дубликата\nproduct.getId() нет (Вар. 10)?"];
+    err [shape=box, style="rounded,filled", fillcolor="#FFF0F0", color="#C53030", label="throw IllegalStateException\n(отклонён дубликат / CONFIRMED)"];
+    n3 [shape=box, style="rounded,filled", label="3. Добавить OrderItem в items"];
+    d2 [shape=diamond, fillcolor="#FFF7E6", color="#B7791F", label="Есть ещё позиции?"];
+    n4 [shape=box, style="rounded,filled", label="4. confirm(): проверка !items.isEmpty()\nи пересчёт total()"];
+    n5 [shape=box, style="rounded,filled", fillcolor="#E6FFFA", label="Статус CONFIRMED (R8)"];
+    start -> n1 -> n2 -> d1;
+    d1 -> err [label="Нет"];
+    d1 -> n3 [label="Да"];
+    n3 -> d2;
+    d2 -> n2 [label="Да"];
+    d2 -> n4 [label="Нет"];
+    n4 -> n5 -> end; err -> end;
+}

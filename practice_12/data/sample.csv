@@ -1,0 +1,11 @@
+id;manager;region;amount;expected
+S-01;Smirnov;Moscow;150000.0;OK
+S-02;Petrov;SPb;80000.0;OK
+S-03;Smirnov;Moscow;310000.0;LARGE
+S-04;Sidorov;Kazan;45000.0;OK
+S-05;Smirnov;SPb;420000.0;LARGE
+S-06;Volkova;Moscow;299999.0;BELOW_LARGE
+S-07;Smirnov;Moscow;300000.0;LARGE_BOUNDARY
+S-08;Petrov;Kazan;510000.0;LARGE
+S-09;Smirnov;Kazan;95000.0;OK
+S-10;Volkova;SPb;190000.0;OK

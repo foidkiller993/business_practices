@@ -1,0 +1,15 @@
+inn;name;email
+1234567890;ООО Вектор;vector@example.com
+123456789012;ИП Смирнов;smirnov@example.com
+9876543210;АО Горизонт;info@gorizont.ru
+12345678901;Короткий ИНН;short@example.com
+12345abc90;Буквы в ИНН;letters@example.com
+7711223344;Нет собаки;no_at_sign
+7711223345;Пустой логин;@example.com
+1234567890;Дубликат ИНН;dup@example.com
+1234567890;Только два поля
+
+1122334455;Иван Петров;иван@example.com
+1122334456;Пётр Иванов;petr@почта.рф
+1122334457;Анна (омоглиф);aнna@example.com
+5555555555;После ошибок;after@example.com

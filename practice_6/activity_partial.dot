@@ -1,0 +1,45 @@
+digraph ActivityDiagram {
+    fontname="Arial"
+    node [fontname="Arial", fontsize=10]
+    edge [fontname="Arial", fontsize=9]
+
+    start [label="Начало", shape=ellipse, style=filled, fillcolor="#c8e6c9"]
+    n1 [label="Получить параметры заявки", shape=parallelogram, style=filled, fillcolor="#e1bee7"]
+    
+    n2 [label="Есть персональные данные?", shape=diamond, style=filled, fillcolor="#fff9c4"]
+    n3 [label="Риск HIGH?", shape=diamond, style=filled, fillcolor="#fff9c4"]
+    n4 [label="Сумма >= FINANCE_LIMIT?", shape=diamond, style=filled, fillcolor="#fff9c4"]
+    n5 [label="Срочная заявка?", shape=diamond, style=filled, fillcolor="#fff9c4"]
+    n6 [label="amount < 50k AND Risk LOW?", shape=diamond, style=filled, fillcolor="#fff9c4"]
+
+    r1 [label="SECURITY_REVIEW", shape=box, style=rounded, color="#7986cb"]
+    r2 [label="DIRECTOR_REVIEW", shape=box, style=rounded, color="#7986cb"]
+    r3 [label="FINANCE_REVIEW", shape=box, style=rounded, color="#7986cb"]
+    r4 [label="FAST_TRACK", shape=box, style=rounded, color="#7986cb"]
+    r5 [label="STANDARD", shape=box, style=rounded, color="#7986cb"]
+
+    end [label="Завершение", shape=ellipse, style=filled, fillcolor="#ffccbc"]
+
+    start -> n1
+    n1 -> n2
+    n2 -> r1 [label="да"]
+    n2 -> n3 [label="нет"]
+    
+    n3 -> r2 [label="да"]
+    n3 -> n4 [label="нет"]
+
+    n4 -> r3 [label="да"]
+    n4 -> n5 [label="нет"]
+
+    n5 -> r4 [label="да"]
+    n5 -> n6 [label="нет"]
+
+    n6 -> r5 [label="да"]
+    n6 -> r3 [label="нет (FINANCE)"]
+
+    r1 -> end
+    r2 -> end
+    r3 -> end
+    r4 -> end
+    r5 -> end
+}

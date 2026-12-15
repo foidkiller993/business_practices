@@ -1,0 +1,10 @@
+productId;name;price;quantity;expected
+M01;Monitor 27;32990.00;2;OK:qty=2
+K01;Keyboard;4500.00;5;OK:qty=5
+U01;USB Hub;1200.00;1;OK:qty=1
+;No ID Item;500.00;1;SKIP:blank id
+X01;Zero Price;0.00;1;SKIP:price<=0
+X02;Over Limit;500.00;101;SKIP:qty>100
+M01;Monitor Duplicate;32990.00;1;ERROR:IllegalStateException
+S01;SSD 1TB;8900.00;3;OK:qty=3
+TOTAL;positions=4;sum=116380.00;;
